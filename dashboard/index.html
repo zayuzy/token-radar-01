@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>LAUNCH&nbsp;RADAR</div>
+  <div class="tag">Which pre-token protocol is worth farming next — priced from the snapshot's own traded protocols.</div>
+  <div id="stats" class="stats"></div>
+</header>
+<section class="model" id="model"></section>
+<nav class="controls" aria-label="Board filters">
+  <input id="q" type="search" placeholder="Search name or slug…" aria-label="Search">
+  <select id="cat" aria-label="Category"></select>
+  <select id="chain" aria-label="Chain"></select>
+  <label class="chk"><input id="watch" type="checkbox"> Watchlist only</label>
+  <label class="chk">Farm score ≥ <input id="minfarm" type="range" min="0" max="90" step="10" value="0"><span id="minfarmv">0</span></label>
+  <select id="sort" aria-label="Sort">
+    <option value="rank">Sort: implied value</option>
+    <option value="farm">Sort: farm score</option>
+    <option value="tvl">Sort: TVL</option>
+    <option value="mom">Sort: 7d momentum</option>
+  </select>
+  <span id="count" class="count"></span>
+</nav>
+<main class="layout">
+  <section class="boardwrap">
+    <table id="board">
+      <thead><tr>
+        <th>#</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th>
+        <th>Implied value</th><th>Range</th><th>Farm</th><th>Chains</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note">Implied value is this board's estimate of what a launch could be worth if the record stayed as it is — not a prediction that a token will launch, and not financial advice. “Records no token” means DefiLlama's snapshot carries none.</p>
+  </section>
+  <aside id="detail" class="detail" aria-live="polite"></aside>
+</main>
+<section class="live" id="live"></section>
+<footer id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
